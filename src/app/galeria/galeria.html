@@ -1,0 +1,23 @@
+<h1 class="titulo">Poderosísima Liga MX</h1>
+
+<h2>FILTRAR POR TIPO</h2>
+
+<button (click)="cambiarCategoria('todas')">Todas</button>
+<button (click)="cambiarCategoria('escudo')">Escudos</button>
+<button (click)="cambiarCategoria('estadio')">Estadios</button>
+<h2> FILTRAR POR TIPO</h2>
+<button (click)="cambiarCategoria('todas')">Todas</button>
+<button (click)="cambiarCategoria('estadio')">Estadio</button>
+<button (click)="cambiarCategoria('escudo')">Escudo</button>
+
+<h2>FILTRAR POR CLUB</h2>
+<button *ngFor="let club of clubes" (click)="seleccionarClub(club)">
+  {{ club }}
+</button>
+<div class="galeria">
+    <div *ngFor="let img of imagenesFiltradas()" class="card">
+        <img [src]="img.url">
+        <p>{{ img.club }}</p>
+        <p>{{ img.categoria }}</p>
+    </div>
+</div>
